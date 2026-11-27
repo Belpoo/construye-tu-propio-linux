@@ -1,0 +1,29 @@
+# Código fuente descargado y compilaciones pesadas
+linux-*/
+busybox-*/
+build-*/
+*.tar.xz
+*.tar.gz
+*.tar.bz2
+
+# Imágenes de arranque y sistemas de archivos empaquetados
+*.cpio
+*.cpio.gz
+bzImage
+vmlinux
+
+# Rootfs de BusyBox: solo se sube el script init, no los binarios ni los enlaces
+rootfs/bin/
+rootfs/sbin/
+rootfs/usr/
+rootfs/dev/
+rootfs/linuxrc
+
+# El initramfs/init es el binario compilado (copia de src/init), se regenera
+initramfs/init
+
+# Binarios compilados (se regeneran desde el .c)
+*.o
+*.a
+*.ko
+src/init

@@ -1,0 +1,103 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+0EFC6D30+0EF06D30 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+c[?7l[2J
+=== Mi Linux Rossibel: espacio de usuario con BusyBox ===
+Kernel: 6.18.53-rossibel   Procesos: 53
+
+~ # echo $$
+1
+~ # ps
+PID   USER     TIME  COMMAND
+    1 0         0:01 sh
+    2 0         0:00 [kthreadd]
+    3 0         0:00 [pool_workqueue_]
+    4 0         0:00 [kworker/R-rcu_g]
+    5 0         0:00 [kworker/R-sync_]
+    6 0         0:00 [kworker/R-kvfre]
+    7 0         0:00 [kworker/R-slub_]
+    8 0         0:00 [kworker/R-netns]
+    9 0         0:00 [kworker/0:0-ata]
+   10 0         0:00 [kworker/0:1-pm]
+   11 0         0:00 [kworker/0:0H-ev]
+   12 0         0:00 [kworker/u4:0-ip]
+   13 0         0:00 [kworker/R-mm_pe]
+   14 0         0:00 [ksoftirqd/0]
+   15 0         0:00 [rcu_preempt]
+   16 0         0:00 [rcu_exp_par_gp_]
+   17 0         0:00 [rcu_exp_gp_kthr]
+   18 0         0:00 [migration/0]
+   19 0         0:00 [cpuhp/0]
+   20 0         0:00 [kdevtmpfs]
+   21 0         0:00 [kworker/R-inet_]
+   22 0         0:00 [rcu_tasks_kthre]
+   23 0         0:00 [rcu_tasks_trace]
+   24 0         0:00 [kauditd]
+   25 0         0:00 [kworker/u4:1-ev]
+   26 0         0:00 [oom_reaper]
+   27 0         0:00 [kworker/R-write]
+   28 0         0:00 [kcompactd0]
+   29 0         0:00 [kworker/R-kbloc]
+   30 0         0:00 [irq/9-acpi]
+   31 0         0:00 [kworker/R-ata_s]
+   32 0         0:00 [kworker/R-md_bi]
+   33 0         0:00 [kworker/u4:2-sc]
+   34 0         0:00 [kworker/R-quota]
+   35 0         0:00 [kworker/0:1H-kb]
+   36 0         0:00 [kworker/R-rpcio]
+   37 0         0:00 [kworker/R-xprti]
+   38 0         0:00 [kworker/R-cfg80]
+   39 0         0:00 [kswapd0]
+   40 0         0:00 [kworker/R-nfsio]
+   41 0         0:00 [kworker/R-acpi_]
+   42 0         0:00 [scsi_eh_0]
+   43 0         0:00 [kworker/R-scsi_]
+   44 0         0:00 [scsi_eh_1]
+   45 0         0:00 [kworker/R-scsi_]
+   46 0         0:00 [kworker/u4:3]
+   47 0         0:00 [kworker/0:2-eve]
+   48 0         0:00 [kworker/R-mld]
+   49 0         0:00 [kworker/R-ipv6_]
+   50 0         0:00 [kworker/0:3-eve]
+   62 0         0:00 ps
+~ # mount
+rootfs on / type rootfs (rw,size=107024k,nr_inodes=26756)
+proc on /proc type proc (rw,relatime)
+sysfs on /sys type sysfs (rw,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=107024k,nr_inodes=26756,mode=755)
+~ # hostname
+milinux-rossibel
+~ # uname -a
+Linux milinux-rossibel 6.18.53-rossibel #1 SMP PREEMPT_DYNAMIC Thu Nov 19 04:11:06 -05 2026 x86_64 GNU/Linux
+~ # exit
+[  314.212813] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
+[  314.216558] CPU: 0 UID: 0 PID: 1 Comm: sh Not tainted 6.18.53-rossibel #1 PREEMPT(voluntary) 
+[  314.216926] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  314.217416] Call Trace:
+[  314.218718]  <TASK>
+[  314.219426]  dump_stack_lvl+0x4e/0x70
+[  314.225959]  vpanic+0xcf/0x2b0
+[  314.226769]  panic+0x66/0x66
+[  314.227363]  ? sched_mm_cid_before_execve+0xbc/0xe0
+[  314.228492]  do_exit.cold+0x3b/0x3b
+[  314.230743]  do_group_exit+0x2b/0x80
+[  314.231326]  __x64_sys_exit_group+0x13/0x20
+[  314.231808]  x64_sys_call+0x14fa/0x1500
+[  314.232197]  do_syscall_64+0xa4/0x300
+[  314.232695]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[  314.233769] RIP: 0033:0x4d9a85
+[  314.234358] Code: ff ff e9 79 ff ff ff e8 89 7e 00 00 48 89 c5 e9 9f 7c f2 ff 90 48 c7 c6 e0 ff ff ff ba e7 00 00 00 eb 03 66 90 f4 89 d0 0f 05 <48> 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 66 2e 0f 1f 84 00 00
+[  314.236082] RSP: 002b:00007fff0f4a0788 EFLAGS: 00000202 ORIG_RAX: 00000000000000e7
+[  314.236356] RAX: ffffffffffffffda RBX: 000000001746c980 RCX: 00000000004d9a85
+[  314.236420] RDX: 00000000000000e7 RSI: ffffffffffffffe0 RDI: 0000000000000000
+[  314.236479] RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+[  314.237871] R10: 0000000000000000 R11: 0000000000000202 R12: 00007fff0f4a0b04
+[  314.238134] R13: 0000000000000002 R14: 0000000000000000 R15: 0000000000000002
+[  314.238269]  </TASK>
+[  314.239050] Kernel Offset: 0x39a00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+[  314.240606] ---[ end Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000 ]---
